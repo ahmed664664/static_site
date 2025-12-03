@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site Web Fun & Coloré</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Comic Sans MS', cursive, sans-serif;
@@ -29,19 +25,9 @@
             animation: rainbow 3s infinite alternate;
         }
 
-        @keyframes rainbow {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
+        @keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
         nav button {
             background: white;
             border: 5px solid #000;
@@ -55,41 +41,16 @@
             text-transform: uppercase;
             color: #333;
         }
-
-        nav button:hover {
-            transform: translate(4px, 4px);
-            box-shadow: 4px 4px 0 #000;
-            background: #feca57;
-        }
-
-        nav button.active {
-            background: #ff6b6b;
-            color: white;
-        }
+        nav button:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 #000; background: #feca57; }
+        nav button.active { background: #ff6b6b; color: white; }
 
         /* Pages Container */
-        .page {
-            display: none;
-            min-height: calc(100vh - 80px);
-            padding: 40px 20px;
-        }
-
-        .page.active {
-            display: block;
-            animation: fadeIn 0.5s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .page { display: none; min-height: calc(100vh - 80px); padding: 40px 20px; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Page Accueil */
-        #accueil {
-            text-align: center;
-            padding-top: 100px;
-        }
-
+        #accueil { text-align: center; padding-top: 100px; }
         #accueil h1 {
             font-size: 80px;
             color: #fff;
@@ -97,28 +58,14 @@
             margin-bottom: 50px;
             animation: bounce 2s infinite;
         }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .stickers {
-            position: fixed;
-            font-size: 50px;
-            animation: float 3s infinite ease-in-out;
-            pointer-events: none;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-30px) rotate(10deg); }
-        }
-
-        .sticker1 { top: 20%; left: 10%; animation-delay: 0s; }
-        .sticker2 { top: 60%; right: 15%; animation-delay: 0.5s; }
-        .sticker3 { bottom: 20%; left: 20%; animation-delay: 1s; }
-        .sticker4 { top: 30%; right: 25%; animation-delay: 1.5s; }
+        .stickers { position: fixed; font-size: 50px; animation: float 3s infinite ease-in-out; pointer-events: none; }
+        @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-30px) rotate(10deg);} }
+        .sticker1 { top:20%; left:10%; animation-delay:0s; }
+        .sticker2 { top:60%; right:15%; animation-delay:0.5s; }
+        .sticker3 { bottom:20%; left:20%; animation-delay:1s; }
+        .sticker4 { top:30%; right:25%; animation-delay:1.5s; }
 
         .big-button {
             background: linear-gradient(45deg, #ff6b6b, #feca57);
@@ -134,164 +81,15 @@
             margin-top: 50px;
             transition: all 0.3s;
         }
+        .big-button:hover { transform: translate(6px,6px); box-shadow:6px 6px 0 #000; }
 
-        .big-button:hover {
-            transform: translate(6px, 6px);
-            box-shadow: 6px 6px 0 #000;
-        }
-
-        /* Page À Propos */
-        #apropos {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        #apropos h1 {
-            text-align: center;
-            font-size: 60px;
-            color: #fff;
-            margin-bottom: 50px;
-            text-shadow: 3px 3px 0 #ff6b6b;
-        }
-
-        .cards-container {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .card {
-            background: white;
-            border: 6px solid #000;
-            border-radius: 20px;
-            padding: 30px;
-            width: 350px;
+        /* Snake Page */
+        #snakePage { display: flex; justify-content: center; align-items: center; }
+        #snakePage canvas {
+            border: 5px solid #fff;
+            background: linear-gradient(135deg, #48dbfb, #1dd1a1);
             box-shadow: 10px 10px 0 #000;
-            transition: all 0.3s;
         }
-
-        .card:nth-child(1) { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
-        .card:nth-child(2) { background: linear-gradient(135deg, #74b9ff, #0984e3); color: white; }
-        .card:nth-child(3) { background: linear-gradient(135deg, #fd79a8, #e84393); color: white; }
-
-        .card:hover {
-            transform: translate(5px, 5px) rotate(2deg);
-            box-shadow: 5px 5px 0 #000;
-        }
-
-        .card h2 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            border-bottom: 4px solid #000;
-            padding-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-
-        /* Page Défis */
-        #defis {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .scroll-container {
-            height: 600px;
-            overflow-y: scroll;
-            background: white;
-            border: 8px solid #000;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 12px 12px 0 #000;
-        }
-
-        .scroll-container::-webkit-scrollbar {
-            width: 15px;
-        }
-
-        .scroll-container::-webkit-scrollbar-track {
-            background: #feca57;
-            border-radius: 10px;
-        }
-
-        .scroll-container::-webkit-scrollbar-thumb {
-            background: #ff6b6b;
-            border-radius: 10px;
-            border: 3px solid #000;
-        }
-
-        .defi-page {
-            min-height: 550px;
-            padding: 20px;
-            margin-bottom: 30px;
-            border: 5px dashed #000;
-            border-radius: 15px;
-        }
-
-        .defi-page:nth-child(1) {
-            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-            color: white;
-        }
-
-        .defi-page:nth-child(2) {
-            background: linear-gradient(135deg, #00b894, #00cec9);
-            color: white;
-        }
-
-        .defi-page h2 {
-            font-size: 40px;
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-        }
-
-        .defi-page p {
-            font-size: 20px;
-            line-height: 1.8;
-        }
-
-        /* Page Membres */
-        #membres {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        #membres h1 {
-            font-size: 50px;
-            color: #fff;
-            margin-bottom: 50px;
-            text-shadow: 4px 4px 0 #ff6b6b;
-            padding: 20px;
-            background: rgba(0,0,0,0.3);
-            border-radius: 20px;
-            border: 5px solid #feca57;
-        }
-
-        .star-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .star {
-            font-size: 40px;
-            color: #feca57;
-            text-shadow: 2px 2px 0 #000, 0 0 20px #feca57;
-            animation: twinkle 1s infinite alternate;
-            display: block;
-        }
-
-        @keyframes twinkle {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.2); }
-        }
-
-        .star:nth-child(odd) { animation-delay: 0.5s; }
     </style>
 </head>
 <body>
@@ -302,6 +100,7 @@
             <li><button onclick="showPage('apropos')">À Propos</button></li>
             <li><button onclick="showPage('defis')">Défis</button></li>
             <li><button onclick="showPage('membres')">Membres</button></li>
+            <li><button onclick="showPage('snakePage')">Snake Game</button></li>
         </ul>
     </nav>
 
@@ -313,52 +112,43 @@
         <div class="stickers sticker4">💡</div>
         
         <h1>BIENVENUE!</h1>
-        <button class="big-button" onclick="showPage('apropos')">
-            Découvrir À Propos 🎉
-        </button>
+        <button class="big-button" onclick="showPage('apropos')">Découvrir À Propos 🎉</button>
     </div>
 
-    <!-- Page À Propos -->
+    <!-- À Propos Page -->
     <div id="apropos" class="page">
         <h1>À PROPOS</h1>
         <div class="cards-container">
             <div class="card">
                 <h2>💡 Idée Générale</h2>
-                <p>Notre projet vise à créer une expérience unique et innovante qui combine créativité, technologie et travail d'équipe pour atteindre des objectifs ambitieux.</p>
+                <p>Notre projet vise à créer une expérience unique et innovante qui combine créativité, technologie et travail d'équipe.</p>
             </div>
             <div class="card">
-                <h2>🎯 Les Objectifs</h2>
-                <p>Développer des compétences techniques, favoriser la collaboration, innover dans notre domaine et créer des solutions impactantes pour notre communauté.</p>
+                <h2>🎯 Objectifs</h2>
+                <p>Développer des compétences techniques, favoriser la collaboration, innover et créer des solutions impactantes pour la communauté.</p>
             </div>
             <div class="card">
-                <h2>🔗 Relation Thème et Défi</h2>
-                <p>Le thème choisi s'aligne parfaitement avec les défis actuels, permettant une approche créative et pratique pour résoudre des problèmes concrets.</p>
+                <h2>🔗 Thème & Défi</h2>
+                <p>Le thème choisi s'aligne parfaitement avec les défis actuels, permettant une approche créative et pratique.</p>
             </div>
         </div>
     </div>
 
-    <!-- Page Défis -->
+    <!-- Défis Page -->
     <div id="defis" class="page">
         <div class="scroll-container">
             <div class="defi-page">
                 <h2>🏆 Défi #1: Innovation Technologique</h2>
-                <p>Ce premier défi consiste à développer une solution technologique innovante qui répond aux besoins actuels de notre communauté.</p>
-                <p>Nous devons utiliser les dernières technologies pour créer quelque chose d'unique et d'utile.</p>
-                <p>L'objectif est de démontrer notre capacité à innover et à résoudre des problèmes complexes de manière créative.</p>
-                <p>Ce défi nécessite une collaboration étroite entre tous les membres de l'équipe.</p>
+                <p>Développer une solution technologique innovante répondant aux besoins actuels.</p>
             </div>
-            
             <div class="defi-page">
                 <h2>🌟 Défi #2: Impact Social</h2>
-                <p>Le second défi se concentre sur la création d'un impact positif dans notre société.</p>
-                <p>Nous visons à développer des initiatives qui améliorent la vie des gens et créent une valeur durable.</p>
-                <p>Cela implique de comprendre les besoins réels de notre communauté et d'y répondre de manière significative.</p>
-                <p>Notre succès sera mesuré par l'impact positif que nous créons.</p>
+                <p>Créer un impact positif dans la société avec des initiatives durables.</p>
             </div>
         </div>
     </div>
 
-    <!-- Page Membres -->
+    <!-- Membres Page -->
     <div id="membres" class="page">
         <h1>🔥 ESSTHS TITAN CREW 🔥</h1>
         <div class="star-container">
@@ -366,36 +156,83 @@
             <span class="star">⭐</span>
             <span class="star">⭐</span>
             <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
-            <span class="star">⭐</span>
         </div>
     </div>
 
+    <!-- Snake Game Page -->
+    <div id="snakePage" class="page">
+        <canvas width="400" height="400" id="game"></canvas>
+    </div>
+
     <script>
+        // Page Navigation
         function showPage(pageId) {
-            // Hide all pages
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => page.classList.remove('active'));
-            
-            // Remove active class from all buttons
             const buttons = document.querySelectorAll('nav button');
             buttons.forEach(btn => btn.classList.remove('active'));
-            
-            // Show selected page
             document.getElementById(pageId).classList.add('active');
-            
-            // Add active class to clicked button
             event.target.classList.add('active');
         }
+
+        // Snake Game
+        const canvas = document.getElementById('game');
+        const ctx = canvas.getContext('2d');
+        const grid = 16;
+        let count = 0;
+
+        let snake = { x: 160, y: 160, dx: grid, dy: 0, cells: [], maxCells: 4 };
+        let apple = { x: 320, y: 320 };
+
+        function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min)) + min; }
+
+        function loop() {
+            requestAnimationFrame(loop);
+            if (++count < 4) return;
+            count = 0;
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            snake.x += snake.dx;
+            snake.y += snake.dy;
+
+            if (snake.x < 0) snake.x = canvas.width - grid;
+            else if (snake.x >= canvas.width) snake.x = 0;
+            if (snake.y < 0) snake.y = canvas.height - grid;
+            else if (snake.y >= canvas.height) snake.y = 0;
+
+            snake.cells.unshift({x: snake.x, y: snake.y});
+            if (snake.cells.length > snake.maxCells) snake.cells.pop();
+
+            // Draw apple
+            ctx.fillStyle = 'red';
+            ctx.fillRect(apple.x, apple.y, grid-1, grid-1);
+
+            // Draw snake
+            ctx.fillStyle = 'green';
+            snake.cells.forEach((cell, index) => {
+                ctx.fillRect(cell.x, cell.y, grid-1, grid-1);
+                if (cell.x === apple.x && cell.y === apple.y) {
+                    snake.maxCells++;
+                    apple.x = getRandomInt(0, 25) * grid;
+                    apple.y = getRandomInt(0, 25) * grid;
+                }
+                for (let i=index+1;i<snake.cells.length;i++){
+                    if (cell.x===snake.cells[i].x && cell.y===snake.cells[i].y){
+                        snake.x=160; snake.y=160; snake.cells=[]; snake.maxCells=4; snake.dx=grid; snake.dy=0;
+                        apple.x=getRandomInt(0,25)*grid; apple.y=getRandomInt(0,25)*grid;
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(e){
+            if(e.which===37 && snake.dx===0){ snake.dx=-grid; snake.dy=0; }
+            else if(e.which===38 && snake.dy===0){ snake.dx=0; snake.dy=-grid; }
+            else if(e.which===39 && snake.dx===0){ snake.dx=grid; snake.dy=0; }
+            else if(e.which===40 && snake.dy===0){ snake.dx=0; snake.dy=grid; }
+        });
+
+        requestAnimationFrame(loop);
     </script>
 </body>
 </html>
